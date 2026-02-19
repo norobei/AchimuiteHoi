@@ -56,7 +56,7 @@ const canChoiceDirection = ['左', '上', '右','下']
 
 function attackAchimuiteHoi() {
   alert('攻めます')
-  dispElm.innerHTML = ""
+  dispElm.replaceChildren()
   descElm.textContent = 'あっちむいて'
   canChoiceDirection.forEach((direction) => {
     console.log(direction);
@@ -67,12 +67,22 @@ function attackAchimuiteHoi() {
   })
 }
 
-function judgeAttackHoi() {
-  alert('judgeが呼ばれました')  
+
+
+function judgeAttackHoi(myDirection) {
+  //コンピューターの向きを作る。
+  const computerDirection = canChoiceDirection[Math.floor(Math.random()*4)]
+  if(myDirection===computerDirection) {
+    alert('あなたの勝ちです')
+  }  else {
+    alert('続けます')
+    dispElm.replaceChildren()
+    readyJanken()
+  }
 }
 function defenceAchiimuiteHoi() {
   alert('守ります')
-  dispElm.innerHTML = ""
+  dispElm.replaceChildren()
   descElm.textContent = 'あっちむいて'
   canChoiceDirection.forEach((direction) => {
     console.log(direction);
@@ -83,6 +93,14 @@ function defenceAchiimuiteHoi() {
   })
 }
 
-function judgeDefenceHoi() {
-  alert('守るときのjudge')
+function judgeDefenceHoi(myDirection) {
+  //コンピューターの向きを作る。
+  const computerDirection = canChoiceDirection[Math.floor(Math.random()*4)]
+  if(myDirection===computerDirection) {
+    alert('あなたの負けです')
+  }  else {
+    alert('続けます')
+    dispElm.replaceChildren()
+    readyJanken()
+  }
 }
