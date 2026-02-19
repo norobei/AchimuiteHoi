@@ -28,7 +28,6 @@ const canChoiceHand = ['グー', 'チョキ', 'パー']
 
 function playJanken() {
   canChoiceHand.forEach((hand) => {
-    console.log(hand);
     const btn = document.createElement('button')
     btn.textContent = hand
     btn.addEventListener('click',() => judgeJanken(hand))
@@ -42,8 +41,9 @@ function judgeJanken(myHand) {
   alert('自分' + myHand)
   alert('あいて'+ conputerHand)
   if(myHand===conputerHand) {
+    alert('あいこで')
     descElm.textContent = 'あいこで'
-    dispElm.innerHTML=''
+    dispElm.replaceChildren()
     playJanken()
   } else if((myHand=='グー'&&conputerHand=='チョキ')||(myHand=='チョキ'&&conputerHand=='パー') || (myHand=='パー'&&conputerHand=='グー')) {
       attackAchimuiteHoi()
@@ -72,6 +72,8 @@ function attackAchimuiteHoi() {
 function judgeAttackHoi(myDirection) {
   //コンピューターの向きを作る。
   const computerDirection = canChoiceDirection[Math.floor(Math.random()*4)]
+  alert('自分:' + myDirection)
+  alert('相手:' + computerDirection)
   if(myDirection===computerDirection) {
     alert('あなたの勝ちです')
   }  else {
@@ -96,6 +98,8 @@ function defenceAchiimuiteHoi() {
 function judgeDefenceHoi(myDirection) {
   //コンピューターの向きを作る。
   const computerDirection = canChoiceDirection[Math.floor(Math.random()*4)]
+  alert('自分:' + myDirection)
+  alert('相手:' + computerDirection)
   if(myDirection===computerDirection) {
     alert('あなたの負けです')
   }  else {
